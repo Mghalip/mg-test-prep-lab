@@ -71,7 +71,7 @@
     if(r.kind==='sat-mock'&&['rw','math'].includes(r.summary?.scope)){const k=r.summary.scope,sp=SatScore.fromSectionModules(k,r.summary.modules);values=[[k==='rw'?'Verbal':'Math',sp?.center??'—']];}
     else if(r.kind==='sat-mock')values=[['Verbal',p?.rw.center??'—'],['Math',p?.math.center??'—'],['总分',p?.total.center??'—']];
     else {const sections=r.summary?.sections||[];values=['reading','english','math'].map(id=>[id==='math'?'Math':id==='reading'?'Reading':'English',sections.find(s=>s.id===id)?.scale??'—']);values.push(['总分',r.summary?.composite??'—']);}
-    return `<div class="result-score-strip">${values.map(([label,value],i)=>`<span class="${i===values.length-1?'score-total':''}"><small>${label}</small><strong>${esc(value)}</strong></span>`).join('')}</div>${r.kind==='sat-mock'?'<small class="muted">练习预测分</small>':(r.summary?.sections||[]).filter(s=>s.id==='science').map(s=>`<small class="muted">Science ${esc(s.scale??'—')}（单独计分）</small>`).join('')}${performanceBreakdown(r)}`;
+    return `<div class="result-score-strip">${values.map(([label,value],i)=>`<span class="${i===values.length-1?'score-total':''}"><small>${label}</small><strong>${esc(value)}</strong></span>`).join('')}</div>${r.kind==='sat-mock'?'<small class="muted">练习预测分</small>':(r.summary?.sections||[]).filter(s=>s.id==='science').map(s=>`<small class="muted">Science ${esc(s.scale??'—')}${r.summary?.format==='historical'?'（计入四科综合分）':'（单独计分）'}</small>`).join('')}${performanceBreakdown(r)}`;
   }
   function renderReviewQueue(){
     const host=document.getElementById('review-queue');if(!host)return;

@@ -81,7 +81,7 @@ const T = {
     signIn: '登录', signInSync: '登录同步成绩', signOut: '退出登录', account: '学习账号',
     goal: '考试目标', overviewTitle: '学习概览', edit: '修改', setDate: '设置考试日期', goalQ: '未设置考试日期',
     daysLeft: '天后考试', estimated: '最近预估', target: '目标分', testDay: '今天考试', past: '日期已过，请重新设置',
-    estHintSat: '完成一套完整模考后生成预估分', estHintAct: '完成三科以上模考后生成综合分',
+    estHintSat: '完成一套完整模考后生成预估分', estHintAct: '按套卷完成规定科目后生成综合分',
     estFrom: d => `来自 ${d} 模考`,
     guestGoal: '未登录时目标仅在当前页面有效',
     goalTitle: '考试目标', goalDate: '考试日期', goalScore: '目标分', save: '保存', cancel: '取消',
@@ -209,7 +209,7 @@ const C = {
         cta: '进入模考',
         href: UP('act.html'),
         chips: [
-          ['完整模考', n => `${n} 套，三科 2 小时 5 分钟起，科学可选`],
+          ['完整模考', n => `${n} 套，支持完整模考或单科练习`],
           ['English', () => '50 题，35 分钟'],
           ['Math', () => '45 题，50 分钟'],
           ['Reading', () => '36 题，40 分钟'],
@@ -329,7 +329,7 @@ async function loadHistory(kind) {
 }
 async function loadCounts() {
   const get = async (url, k) => { try { const r = await fetch(url); if (r.ok) { const d = await r.json(); if (Array.isArray(d) && d.length) counts[k] = d.length; } } catch {} };
-  await Promise.all([get(UP('mock-data/manifest.json?v=20261120-months'), 'sat'), get(UP('act-data/manifest.json?v=20261114-scanned-forms2'), 'act')]);
+  await Promise.all([get(UP('mock-data/manifest.json?v=20261120-months'), 'sat'), get(UP('act-data/manifest.json?v=20261203-historical'), 'act')]);
 }
 
 /* ---------- Helpers ---------- */

@@ -17,6 +17,12 @@ window.MGReflection=(()=>{
   if(row.kind==='act-mock'){
    const manifest=await json('act-data/manifest.json'),test=manifest.find(t=>t.form===row.exam||t.id===row.exam);if(!test)throw Error('未找到套卷');
    const d=await json(`act-data/${test.id}.json`),q=d.sections.flatMap(s=>s.questions).find(q=>q.id===item.id);if(!q)throw Error('未找到原题');
+   if(d.format==='historical'){
+    const sec=d.sections.find(s=>s.id===q.passage);
+    const pageUrl=page=>`act-data/${d.id}/page-${String(page).padStart(2,'0')}.jpg`;
+    const pages=Array.from({length:sec.lastPage-sec.firstPage+1},(_,i)=>sec.firstPage+i);
+    return {html:`<label>原题页 <select onchange="this.parentElement.nextElementSibling.src=this.value">${pages.map(n=>`<option value="${pageUrl(n)}" ${n===q.bookPage?'selected':''}>${n-sec.firstPage+1}</option>`).join('')}</select></label><img style="width:100%" src="${pageUrl(q.bookPage)}" alt="原卷题面">`,vectors:[],text:q.stemHtml};
+   }
    return {html:q.introduction?`<p>${esc(q.introduction)}</p>`:'',vectors:[...(q.passage?d.passages[q.passage].parts:[]),q.visual],text:''};
   }
   if(row.kind==='sat-topic'){
