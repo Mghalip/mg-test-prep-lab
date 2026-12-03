@@ -329,7 +329,7 @@ async function loadHistory(kind) {
 }
 async function loadCounts() {
   const get = async (url, k) => { try { const r = await fetch(url); if (r.ok) { const d = await r.json(); if (Array.isArray(d) && d.length) counts[k] = d.length; } } catch {} };
-  await Promise.all([get(UP('mock-data/manifest.json?v=20261120-months'), 'sat'), get(UP('act-data/manifest.json?v=20261203-historical'), 'act')]);
+  await Promise.all([get(UP('mock-data/manifest.json?v=20261120-months'), 'sat'), get(UP('act-data/manifest.json?v=20261203-historical-r2'), 'act')]);
 }
 
 /* ---------- Helpers ---------- */
