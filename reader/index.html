@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh"><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#10253a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MG Reader">
+<link rel="apple-touch-icon" href="180.png">
+<link rel="manifest" href="app.webmanifest">
+<title>MG HTML Reader</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#10253a;color:#f7f4ef;font:17px -apple-system,sans-serif}main{padding:max(30px,12svh) 8vw 36px;max-width:580px;margin:auto}small{letter-spacing:3px;color:#83dfcf}h1{font-size:34px;margin:18px 0}p{line-height:1.65;color:#c1d3e4}label,button{background:#8de5cf;color:#10253a;border:0;border-radius:16px;font:600 18px -apple-system,sans-serif;padding:16px;display:block;text-align:center;margin:32px 0}input{display:none}iframe{position:fixed;inset:0;border:0;width:100%;height:100%;background:#111}button{position:fixed;left:max(24px,env(safe-area-inset-left));top: max(4px,env(safe-area-inset-top));margin:0;padding:6px 10px;font-size:12px;opacity:.76} [hidden]{display:none}</style>
+<main><img alt="" src="180.png" width="62" style="display:block;margin-bottom:18px;border-radius:14px;border:1px solid #365067"><small>MG　/　HTML READER</small><h1>打开 HTML 课件</h1><p>从 iCloud 云盘或「我的 iPhone」中选择一份单文件课件。横屏阅读，左右滑动翻页。</p><label>选择 HTML 文件<input id="pick" type="file"></label><p id="msg">文件在手机上读取，不上传。请只打开自己信任的课件。</p><p style="font-size:14px;color:#8de5cf" id="status"></p></main><iframe hidden sandbox="allow-scripts" title="HTML 课件" id="slide"></iframe><button hidden id="back">换课件</button>
+<script>
+if ('serviceWorker' in navigator) {
+ navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{
+  document.querySelector('#status').textContent='阅读器已缓存 · 离线使用请先下载课件及所需资源';
+ }).catch(()=>{});
+}
+const pick=document.querySelector('#pick'),slide=document.querySelector('#slide'),back=document.querySelector('#back');pick.onchange=async()=>{const f=pick.files[0];if(!f)return;if(!/\.html?$/i.test(f.name)){document.querySelector('#msg').textContent='请选择 .html 或 .htm 文件';return}let raw;
+try { raw=await f.text() } catch { document.querySelector('#msg').textContent='读取失败，请先在文件 App 下载课件后重试';pick.value='';return }
+slide.hidden=back.hidden=false;
+
+const safe=raw.replace(/history\.replaceState\(null,\s*['"]['"],\s*['"]#slide-['"]\s*\+\s*\(cur\s*\+\s*1\)\);/g,stmt=>'try{'+stmt+'}catch{}');
+slide.srcdoc=safe.replace(/<\/head>/i,'<style>.compact-answer-toggle{font-size:18px!important;padding:5px 10px!important;margin:3px 0!important;min-width:245px;color:#125849!important;background:#e2f5eb!important;border-radius:8px!important;touch-action:manipulation}.compact-example-answers .scrollcol{overflow-y:auto!important}</style></head>');document.title=f.name};
+back.onclick=()=>{slide.hidden=back.hidden=true;slide.srcdoc='';pick.value='';document.title='MG HTML Reader'}</script></html>
